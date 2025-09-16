@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deputy Director General Document Portal – Ministry of Health</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.05) 50%, transparent 70%);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .header-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #1e3c72;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 300;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 40px 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(46, 125, 50, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: #2e7d32;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:active {
+            transform: translateY(-4px);
+            transition: transform 0.1s;
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .service-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .service-card:hover .service-title {
+            color: #2e7d32;
+        }
+
+        .service-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        /* Service-specific icons using CSS shapes and pseudo-elements */
+        .medical-gas .service-icon::before {
+            content: '⚕';
+            font-size: 32px;
+        }
+
+        .cleaning-service .service-icon::before {
+            content: '🧹';
+            font-size: 28px;
+        }
+
+        .security-service .service-icon::before {
+            content: '🛡';
+            font-size: 28px;
+        }
+
+        .laundry-service .service-icon::before {
+            content: '👔';
+            font-size: 28px;
+        }
+
+        .raw-food-service .service-icon::before {
+            content: '🥗';
+            font-size: 28px;
+        }
+
+        /* Footer */
+        footer {
+            background: #263238;
+            color: white;
+            text-align: center;
+            padding: 25px 0;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        .footer-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        /* Loading Animation */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .loading .service-icon {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            header {
+                padding: 15px 0;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+
+            main {
+                padding: 30px 0;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .service-card {
+                padding: 25px 20px;
+            }
+
+            .service-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+
+            .service-title {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 20px;
+            }
+
+            .service-card {
+                padding: 20px 15px;
+            }
+
+            .service-icon {
+                width: 55px;
+                height: 55px;
+                font-size: 22px;
+            }
+
+            .service-title {
+                font-size: 16px;
+            }
+
+            .service-description {
+                font-size: 13px;
+            }
+        }
+
+        /* Accessibility */
+        .service-card:focus {
+            outline: 3px solid #4caf50;
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .service-card,
+            .service-icon,
+            header::before {
+                transition: none;
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">MoH</div>
+                <h1>Deputy Director General Document Portal</h1>
+                <p class="subtitle">Ministry of Health</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="services-grid">
+                <div class="service-card medical-gas" data-folder="https://drive.google.com/drive/folders/1heHoz7gxOi7oCheHXe6q9LXm95eHvXgi?usp=sharing" tabindex="0" role="button" aria-label="Access Medical Gas documents">
+                    <div class="service-icon"></div>
+                    <h2 class="service-title">Medical Gas</h2>
+                    <p class="service-description">Access medical gas service documents and regulations</p>
+                </div>
+
+                <div class="service-card cleaning-service" data-folder="https://drive.google.com/drive/folders/1_20B1AN3rbF5_pfQgy-JpuFKxRnXWajx?usp=sharing" tabindex="0" role="button" aria-label="Access Cleaning Service documents">
+                    <div class="service-icon"></div>
+                    <h2 class="service-title">Cleaning Service</h2>
+                    <p class="service-description">View cleaning service protocols and documentation</p>
+                </div>
+
+                <div class="service-card security-service" data-folder="https://drive.google.com/drive/folders/1efFunMCvHAGbnWQEPDarsK8uFurVe0tp?usp=sharing" tabindex="0" role="button" aria-label="Access Security Service documents">
+                    <div class="service-icon"></div>
+                    <h2 class="service-title">Security Service</h2>
+                    <p class="service-description">Security service guidelines and procedures</p>
+                </div>
+
+                <div class="service-card laundry-service" data-folder="https://drive.google.com/drive/folders/1YjBdF_FRMJdjxpmG3MJImteur1fgSpJ6?usp=sharing" tabindex="0" role="button" aria-label="Access Laundry Service documents">
+                    <div class="service-icon"></div>
+                    <h2 class="service-title">Laundry Service</h2>
+                    <p class="service-description">Laundry service standards and documentation</p>
+                </div>
+
+                <div class="service-card raw-food-service" data-folder="https://drive.google.com/drive/folders/1dxZieTEYpzU6EnHDd9kl5RWn-V4dmn4c?usp=sharing" tabindex="0" role="button" aria-label="Access Raw Food Service documents">
+                    <div class="service-icon"></div>
+                    <h2 class="service-title">Raw Food Service</h2>
+                    <p class="service-description">Raw food service policies and procedures</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-title">Ministry of Health – Sri Lanka</div>
+                <div>© 2025 Ministry of Health, Sri Lanka. All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Service card click handlers
+        document.addEventListener('DOMContentLoaded', function() {
+            const serviceCards = document.querySelectorAll('.service-card');
+            
+            serviceCards.forEach(card => {
+                // Click event
+                card.addEventListener('click', function() {
+                    handleCardClick(this);
+                });
+                
+                // Keyboard support (Enter and Space)
+                card.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleCardClick(this);
+                    }
+                });
+                
+                // Add hover effect for keyboard focus
+                card.addEventListener('focus', function() {
+                    this.style.transform = 'translateY(-4px)';
+                });
+                
+                card.addEventListener('blur', function() {
+                    this.style.transform = '';
+                });
+            });
+            
+            function handleCardClick(card) {
+                const folderUrl = card.dataset.folder;
+                const serviceTitle = card.querySelector('.service-title').textContent;
+                
+                // Add loading state
+                card.classList.add('loading');
+                
+                // Check if URL is placeholder
+                if (folderUrl.includes('FOLDER_URL')) {
+                    // Remove loading state
+                    setTimeout(() => {
+                        card.classList.remove('loading');
+                    }, 500);
+                    
+                    alert(`Please replace the placeholder URL for ${serviceTitle} with the actual Google Drive folder link.`);
+                    return;
+                }
+                
+                // Validate URL format
+                if (!isValidUrl(folderUrl)) {
+                    setTimeout(() => {
+                        card.classList.remove('loading');
+                    }, 500);
+                    
+                    alert('Invalid URL format. Please check the folder link.');
+                    return;
+                }
+                
+                // Open folder in new tab
+                try {
+                    window.open(folderUrl, '_blank', 'noopener,noreferrer');
+                } catch (error) {
+                    console.error('Error opening folder:', error);
+                    alert('Unable to open the folder. Please try again.');
+                }
+                
+                // Remove loading state
+                setTimeout(() => {
+                    card.classList.remove('loading');
+                }, 800);
+            }
+            
+            function isValidUrl(string) {
+                try {
+                    new URL(string);
+                    return true;
+                } catch (_) {
+                    return false;
+                }
+            }
+            
+            // Add subtle animations on page load
+            setTimeout(() => {
+                serviceCards.forEach((card, index) => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, index * 100);
+                });
+            }, 100);
+        });
+
+        // Simple service worker registration for better performance (optional)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                // Only register if you want offline capabilities
+                // navigator.serviceWorker.register('/sw.js');
+            });
+        }
+
+        // Error handling for network issues
+        window.addEventListener('online', function() {
+            document.body.style.opacity = '1';
+        });
+
+        window.addEventListener('offline', function() {
+            document.body.style.opacity = '0.7';
+            const offlineMsg = document.createElement('div');
+            offlineMsg.textContent = 'You are currently offline';
+            offlineMsg.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#f44336;color:white;text-align:center;padding:10px;z-index:9999';
+            document.body.insertBefore(offlineMsg, document.body.firstChild);
+            
+            setTimeout(() => {
+                if (offlineMsg.parentNode) {
+                    offlineMsg.remove();
+                }
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
